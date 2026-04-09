@@ -1,0 +1,33 @@
+# Binaries (top-level only — cdk/bin/ contains CDK app entrypoint)
+/bin/
+*.exe
+
+# Go
+vendor/
+
+# Environment (Scenario A demo file is tracked, but real .env is not)
+.env
+!service/.env.demo
+
+# CDK
+cdk/node_modules/
+cdk/cdk.out/
+cdk/*.js
+cdk/*.d.ts
+!cdk/bin/app.ts
+!cdk/lib/*.ts
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+connection.enc

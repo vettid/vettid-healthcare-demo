@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VettID Healthcare Demo — Three Approaches to Patient Record Access</title>
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-brand">
+            <span class="brand-logo">VettID</span>
+            <span class="brand-divider">|</span>
+            <span class="brand-title">Healthcare Demo</span>
+        </div>
+        <div class="header-subtitle">Three Approaches to Patient Record Access</div>
+    </header>
+
+    <div class="controls-bar">
+        <div class="control-group">
+            <label>Operator</label>
+            <select id="operator-select">
+                <option value="alice@healthcorp.dev" data-role="billing">Alice Chen — Billing Specialist</option>
+                <option value="bob@healthcorp.dev" data-role="physician">Dr. Bob Martinez — Physician</option>
+                <option value="carol@healthcorp.dev" data-role="admin">Carol Washington — IT Admin</option>
+                <option value="mallory@healthcorp.dev" data-role="contractor">Mallory Drake — Contractor</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>MRN</label>
+            <input type="text" id="mrn-input" value="MRN-12345" placeholder="MRN-12345">
+        </div>
+        <div class="control-group">
+            <label>Purpose (Scenario C)</label>
+            <select id="purpose-select">
+                <option value="billing_inquiry">Billing Inquiry</option>
+                <option value="treatment_plan">Treatment Plan Review</option>
+                <option value="insurance_verification">Insurance Verification</option>
+                <option value="emergency_access">Emergency Access</option>
+            </select>
+        </div>
+        <button class="btn btn-primary" id="lookup-all-btn" onclick="lookupAll()">Look Up All Three</button>
+    </div>
+
+    <div class="scenarios-grid">
+        <!-- Scenario A -->
+        <div class="scenario-card scenario-a">
+            <div class="scenario-header">
+                <span class="scenario-badge badge-danger">A</span>
+                <h3>.env Static Credentials</h3>
+            </div>
+            <div class="scenario-status">
+                <span class="status-dot status-danger"></span>
+                <span>Credential: <strong>forever</strong> (plaintext in .env)</span>
+            </div>
+            <div class="scenario-result" id="result-a">
+                <div class="result-placeholder">Click "Look Up" to query</div>
+            </div>
+            <div class="scenario-meta" id="meta-a"></div>
+        </div>
+
+        <!-- Scenario B -->
+        <div class="scenario-card scenario-b">
+            <div class="scenario-header">
+                <span class="scenario-badge badge-warning">B</span>
+                <h3>AWS IAM Token Auth</h3>
+            </div>
+            <div class="scenario-status">
+                <span class="status-dot status-warning"></span>
+                <span>Credential: <strong>15 minutes</strong> (IAM role token)</span>
+            </div>
+            <div class="scenario-result" id="result-b">
+                <div class="result-placeholder">Click "Look Up" to query</div>
+            </div>
+            <div class="scenario-meta" id="meta-b"></div>
+        </div>
+
+        <!-- Scenario C -->
+        <div class="scenario-card scenario-c">
+            <div class="scenario-header">
+                <span class="scenario-badge badge-success">C</span>
+                <h3>VettID Org Vault</h3>
+            </div>
+            <div class="scenario-status">
+                <span class="status-dot status-success"></span>
+                <span>Credential: <strong>per-request</strong> (never leaves enclave)</span>
+            </div>
+            <div class="scenario-result" id="result-c">
+                <div class="result-placeholder">Click "Look Up" to query</div>
+            </div>
+            <div class="scenario-meta" id="meta-c"></div>
+        </div>
+    </div>
+
+    <!-- Breach Simulator -->
+    <div class="breach-section">
+        <button class="btn btn-danger" id="breach-btn" onclick="simulateBreach()">Simulate Breach</button>
+        <div class="breach-grid" id="breach-results" style="display: none;">
+            <div class="breach-card breach-catastrophic" id="breach-a"></div>
+            <div class="breach-card breach-limited" id="breach-b"></div>
+            <div class="breach-card breach-contained" id="breach-c"></div>
+        </div>
+    </div>
+
+    <!-- Live Audit Log -->
+    <div class="audit-section">
+        <div class="audit-header">
+            <h3>Live Audit Log — Scenario C (VettID Org Vault)</h3>
+            <span class="audit-badge" id="audit-count">0 events</span>
+        </div>
+        <div class="audit-log" id="audit-log">
+            <div class="audit-empty">Audit events will appear here after Scenario C lookups</div>
+        </div>
+    </div>
+
+    <!-- Patient View -->
+    <div class="patient-section">
+        <div class="patient-header">
+            <h3>Patient View — "Who Accessed My Record?"</h3>
+            <span class="patient-subtitle">A patient's right to know — powered by VettID audit transfer (filtered by resource_id, operator audit remains unconditional for HIPAA compliance)</span>
+        </div>
+        <div class="patient-controls">
+            <input type="text" id="patient-mrn" value="MRN-12345" placeholder="Your MRN">
+            <button class="btn btn-primary" onclick="loadAccessHistory()">Show My Access History</button>
+        </div>
+        <div class="patient-history" id="patient-history">
+            <div class="patient-empty">Enter your MRN and click "Show My Access History"</div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <span>VettID Healthcare Demo</span>
+        <span>Operator emails: @healthcorp.dev</span>
+        <span>All patient data is synthetic</span>
+    </footer>
+
+    <script src="js/demo.js"></script>
+    <script src="js/audit.js"></script>
+    <script src="js/breach.js"></script>
+</body>
+</html>
